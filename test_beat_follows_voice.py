@@ -96,6 +96,7 @@ def test_the_beat_is_transposed_by_the_same_interval_as_the_voice(tmp_path):
 
 
 def test_a_negligible_beat_shift_leaves_the_original_file_alone(tmp_path):
+    sr = 22050
     inst = tmp_path / "instrumental.wav"
     _tone(inst, sr, 0.5, 110.0)
     out_path, applied = sc.match_instrumental_to_voice(inst, 0.0, tmp_path / "beat.wav")
